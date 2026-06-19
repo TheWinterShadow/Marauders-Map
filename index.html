@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marauder's Map</title>
+  <meta name="description" content="An interactive map of mountains, parks, and rivers in Virginia and the surrounding region.">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="theme-dark">
+
+  <header id="site-header">
+    <div class="header-brand">
+      <span class="brand-icon" aria-hidden="true">🧭</span>
+      <h1 class="brand-title">Marauder's Map</h1>
+    </div>
+    <div class="header-tagline">Virginia &amp; the Mountains</div>
+  </header>
+
+  <div id="filter-bar" role="toolbar" aria-label="Filter places">
+    <div class="filter-group" id="type-filters">
+      <button class="filter-btn type-btn active" data-type="mountain" aria-pressed="true">Mountains</button>
+      <button class="filter-btn type-btn active" data-type="park" aria-pressed="true">Parks</button>
+      <button class="filter-btn type-btn active" data-type="river" aria-pressed="true">Rivers</button>
+    </div>
+    <div class="filter-divider" aria-hidden="true"></div>
+    <div class="filter-group" id="attr-filters">
+      <button class="filter-btn attr-btn" data-attr="dogFriendly" aria-pressed="false">🐕 Dog-Friendly</button>
+      <button class="filter-btn attr-btn" data-attr="driveUpViews" aria-pressed="false">🚗 Drive-Up Views</button>
+      <button class="filter-btn attr-btn" data-attr="isFree" aria-pressed="false">Free</button>
+      <button class="filter-btn attr-btn" data-attr="goodHike" aria-pressed="false">Good Hike</button>
+    </div>
+  </div>
+
+  <div id="content-area">
+    <div id="map" aria-label="Interactive map of outdoor places"></div>
+
+    <aside id="side-panel" aria-hidden="true" aria-label="Place details">
+      <div class="panel-header">
+        <button id="panel-close" aria-label="Close details panel">✕</button>
+      </div>
+      <div id="panel-body"></div>
+    </aside>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/filters.js"></script>
+  <script src="js/panel.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
